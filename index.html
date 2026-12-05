@@ -3,271 +3,345 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>پیشنهاد اجرای پروژه فروشگاهی</title>
+<title>پیشنهاد طراحی سایت باربری | آقای دهقان</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
+  :root{
+    --cream:#E8FBFC;
+    --cream-2:rgba(0,180,216,.12);
+    --plum:#023E58;
+    --plum-2:#036280;
+    --rose:#00B4D8;
+    --rose-deep:#0077A8;
+    --rose-light:#90E0EF;
+    --gold:#12C6B2;
+    --ink:#063447;
+    --ink-soft:#2F5D6E;
+    --line:rgba(255,255,255,.75);
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--cream);
+    color:var(--ink);
+    font-family:'Vazirmatn', sans-serif;
+    font-weight:400;
+    line-height:1.9;
+    padding-top:env(safe-area-inset-top,0px);
+    padding-bottom:env(safe-area-inset-bottom,0px);
+    overflow-x:hidden;
+  }
+  .bg-deco{
+    position:fixed;
+    inset:0;
+    z-index:-1;
+    background:
+      radial-gradient(circle at 85% 8%, rgba(0,180,216,0.16), transparent 42%),
+      radial-gradient(circle at 6% 92%, rgba(18,198,178,0.14), transparent 45%);
+  }
 
-/* ===== LODO / DARK GLASS UI ===== */
-:root{
-  --cream:#08090f; --cream-2:#11131d;
-  --plum:#10111b; --plum-2:#191a29;
-  --rose:#d78aa9; --rose-deep:#b86b91; --rose-light:#f1bdd2;
-  --gold:#d8b879; --ink:#f5f0f7; --ink-soft:#b6afc2;
-  --line:rgba(255,255,255,.13);
-}
-*{box-sizing:border-box}
-html,body{margin:0;padding:0;min-height:100%}
-body{
-  background:#080910;color:var(--ink);font-family:'Vazirmatn',sans-serif;
-  font-weight:400;line-height:1.9;padding-top:env(safe-area-inset-top,0px);
-  padding-bottom:env(safe-area-inset-bottom,0px);overflow-x:hidden;
-  background-image:
-    radial-gradient(ellipse at 12% 8%,rgba(137,82,180,.22),transparent 38%),
-    radial-gradient(ellipse at 88% 32%,rgba(206,105,151,.15),transparent 36%),
-    radial-gradient(ellipse at 55% 100%,rgba(65,113,180,.13),transparent 42%);
-  background-attachment:fixed;
-}
-.bg-deco{position:fixed;inset:0;z-index:-1;pointer-events:none;
-  background:radial-gradient(circle at 50% 40%,rgba(255,255,255,.025),transparent 65%)}
-.hero{
-  background:linear-gradient(135deg,rgba(24,22,38,.82),rgba(11,12,22,.72));
-  color:#fff;padding:3.6rem 1.5rem 3.2rem;text-align:center;position:relative;
-  border-bottom:1px solid rgba(255,255,255,.13);
-  box-shadow:0 20px 70px rgba(0,0,0,.28);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px)
-}
-.hero::before{content:"";position:absolute;inset:0;pointer-events:none;background:
-  radial-gradient(circle at 50% -20%,rgba(215,138,169,.2),transparent 55%)}
-.hero::after{content:"";position:absolute;right:8%;left:8%;bottom:0;height:1px;
-  background:linear-gradient(90deg,transparent,#d8b879,rgba(215,138,169,.9),transparent)}
-.logo-wrap{display:flex;justify-content:center;margin-bottom:1.6rem}
-.logo-wrap img{height:56px;width:auto;filter:drop-shadow(0 5px 22px rgba(215,138,169,.25))}
-.hero h1{font-size:clamp(1.5rem,4vw,2.1rem);font-weight:800;margin:0 0 .6rem;color:#fff}
-.hero p.sub{margin:0;font-size:.98rem;color:#c9bfd1}
-.hero .client{margin-top:1.4rem;display:inline-flex;gap:.5rem;align-items:center;
-  font-size:.92rem;color:#f0d9e5;padding:.5rem 1.1rem;border:1px solid rgba(215,138,169,.35);
-  border-radius:999px;background:rgba(255,255,255,.055);backdrop-filter:blur(14px)}
-.client b{color:#fff;font-weight:700}
-.site-name{font-size:.85rem;letter-spacing:.03em;color:var(--gold);margin-bottom:.9rem;font-weight:600}
-.hero-actions{margin-top:1.4rem;display:flex;justify-content:center;gap:.7rem;flex-wrap:wrap}
-.call-btn,.fab-call{
-  background:linear-gradient(135deg,#d88bad,#9c5dca);color:#fff;text-decoration:none;
-  box-shadow:0 8px 28px rgba(180,105,169,.28),inset 0 1px rgba(255,255,255,.35);
-  border:1px solid rgba(255,255,255,.25);transition:transform .25s,box-shadow .25s
-}
-.call-btn{display:inline-flex;align-items:center;gap:.5rem;padding:.7rem 1.4rem;border-radius:999px;font-size:.92rem;font-weight:700}
-.call-btn:hover,.fab-call:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(180,105,169,.4),inset 0 1px rgba(255,255,255,.4)}
-.call-btn svg{width:16px;height:16px}
-.fab-call{position:fixed;left:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:40;
-  width:54px;height:54px;border-radius:50%;display:flex;align-items:center;justify-content:center}
-.fab-call svg{width:22px;height:22px}
-.wrap{max-width:760px;margin:0 auto;padding:2.8rem 1.4rem 3.5rem}
-.intro{font-size:1rem;color:var(--ink-soft);text-align:center;max-width:560px;margin:0 auto 2.4rem}
-.accordion,.phases{display:flex;flex-direction:column;gap:14px}
-.item,.payment-card,.phase-card,.overall-card{
-  position:relative;overflow:hidden;border-radius:20px;
-  background:linear-gradient(135deg,rgba(255,255,255,.105),rgba(255,255,255,.035));
-  border:1px solid rgba(255,255,255,.14);
-  box-shadow:0 16px 44px rgba(0,0,0,.24),inset 0 1px 0 rgba(255,255,255,.12);
-  backdrop-filter:blur(22px) saturate(140%);-webkit-backdrop-filter:blur(22px) saturate(140%);
-  transition:transform .25s,border-color .25s,box-shadow .25s
-}
-.item::before,.payment-card::before,.phase-card::before,.overall-card::before{
-  content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;
-  background:linear-gradient(125deg,rgba(255,255,255,.11),transparent 28%,transparent 72%,rgba(215,138,169,.045))
-}
-.item:hover,.phase-card:hover{transform:translateY(-2px);border-color:rgba(215,138,169,.38);box-shadow:0 20px 48px rgba(0,0,0,.3),0 0 28px rgba(215,138,169,.07)}
-.item.open{border-color:rgba(215,138,169,.62);box-shadow:0 16px 45px rgba(0,0,0,.3),0 0 30px rgba(215,138,169,.12)}
-.item button.head{all:unset;position:relative;z-index:1;display:flex;width:100%;align-items:center;gap:1rem;padding:1.2rem 1.3rem;cursor:pointer;text-align:right}
-.num{flex:0 0 auto;width:38px;height:38px;border-radius:13px;display:flex;align-items:center;justify-content:center;
-  font-weight:700;font-size:.95rem;color:#f2c3d8;background:rgba(215,138,169,.13);
-  border:1px solid rgba(215,138,169,.3);box-shadow:inset 0 1px rgba(255,255,255,.12)}
-.item.open .num{background:linear-gradient(135deg,#d88bad,#9c5dca);color:#fff;border-color:transparent}
-.head-text{flex:1 1 auto;min-width:0}
-.head-text h3,.phase-title h3{margin:0 0 .15rem;font-size:1.02rem;font-weight:700;color:#f8f4fa}
-.head-price{font-size:.88rem;color:var(--gold);font-weight:600;white-space:nowrap}
-.chevron{flex:0 0 auto;width:20px;height:20px;color:#e6a9c4;transition:transform .3s}
-.item.open .chevron{transform:rotate(180deg)}
-.body-panel{max-height:0;overflow:hidden;transition:max-height .35s ease}
-.body-inner{position:relative;z-index:1;padding:0 1.3rem 1.3rem calc(1.3rem + 38px + 1rem);font-size:.94rem;color:#c3bdcb}
-.body-inner b.amount{color:#f1bdd2;font-weight:700}
-.total-bar{margin-top:1.6rem;display:flex;align-items:center;justify-content:space-between;padding:1.3rem 1.5rem;
-  border-radius:18px;background:linear-gradient(120deg,rgba(184,107,145,.32),rgba(111,77,153,.32));
-  color:#fff;border:1px solid rgba(233,174,204,.28);box-shadow:0 14px 35px rgba(0,0,0,.25),inset 0 1px rgba(255,255,255,.16);
-  backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
-.total-bar .label{font-size:.95rem;opacity:.92}.total-bar .value{font-size:1.35rem;font-weight:800;color:#ffe2ef}
-.payment-card{margin-top:1rem;padding:1.4rem 1.5rem 1.5rem}
-.payment-card .pc-head,.phase-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem;gap:.9rem}
-.payment-card .pc-head h3{margin:0;font-size:1rem;font-weight:700;color:#fff}
-.payment-card .pc-percent{font-size:1.1rem;font-weight:800;color:#f1bdd2}
-.progress-track{position:relative;width:100%;height:14px;border-radius:999px;background:rgba(255,255,255,.08);
-  overflow:hidden;border:1px solid rgba(255,255,255,.12)}
-.progress-fill{position:absolute;top:0;right:0;bottom:0;width:60%;border-radius:999px;
-  background:linear-gradient(90deg,#d8b879,#e99cbd 55%,#b78ae2);
-  box-shadow:0 0 18px rgba(221,145,190,.5)}
-.pc-figures{display:flex;justify-content:space-between;gap:1rem;margin-top:.9rem;font-size:.85rem;color:#bcb5c7}
-.pc-figures b{color:#f8f4fa;font-weight:700}.pc-figures .paid b{color:#f2b9d2}.pc-figures .remain b{color:#e4c98f}
-.pc-total{margin-top:1rem;padding-top:.9rem;border-top:1px dashed rgba(255,255,255,.18);font-size:.85rem;color:#bcb5c7;text-align:center}
-.pc-total b{color:#fff;font-weight:700}
-.page-title{text-align:center;font-size:1.25rem;font-weight:800;color:#fff;margin:0 0 1.6rem}
-.overall-card{padding:1.5rem 1.6rem 1.6rem;margin-bottom:1.8rem;background:linear-gradient(135deg,rgba(31,29,48,.84),rgba(17,18,31,.72));border-color:rgba(215,138,169,.3)}
-.overall-card .pc-head h3{color:#fff}.overall-card .pc-percent{color:#f3bfd5}
-.overall-card .progress-track{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.14)}
-.overall-card .pc-figures{color:#c2bbca}.overall-card .pc-figures .paid b{color:#f2b9d2}
-.overall-card .pc-figures .remain b{color:#e4c98f}
-.overall-card .pc-total{color:#c2bbca;border-top-color:rgba(255,255,255,.18)}
-.overall-card .pc-total b{color:#fff}
-.phase-card{padding:1.2rem 1.3rem 1.3rem}
-.phase-head{position:relative;z-index:1;justify-content:flex-start;margin-bottom:.9rem}
-.phase-title{flex:1 1 auto;min-width:0}.phase-title h3{font-size:.98rem}
-.phase-amount{font-size:.8rem;color:#aaa3b5}
-.phase-percent{flex:0 0 auto;font-size:1.05rem;font-weight:800;color:#f1bdd2}
-.phase-percent.zero{color:#aaa3b5}.progress-track.small{height:10px}
-.progress-fill.zero{width:3px!important;background:#777083;opacity:.55;box-shadow:none}
-.note{margin-top:1.6rem;padding:1.1rem 1.3rem;border-radius:16px;
-  background:rgba(255,255,255,.055);border:1px dashed rgba(215,138,169,.3);
-  font-size:.87rem;color:#c3bdcb;line-height:2;backdrop-filter:blur(16px)}
-.note b{color:#fff;font-weight:700}
-footer{text-align:center;font-size:.8rem;color:#8e879a;padding:0 1rem 2rem}
-@media(prefers-reduced-motion:reduce){.chevron,.body-panel,.item,.phase-card{transition:none!important}}
-@media(max-width:480px){
- .wrap{padding:2rem 1rem 3rem}
- .body-inner{padding:0 1rem 1.1rem calc(1rem + 30px + .7rem)}
- .num{width:30px;height:30px;font-size:.85rem;border-radius:10px}
- .item button.head{gap:.7rem;padding:1rem}
- .pc-figures{font-size:.75rem;gap:.5rem}
- .overall-card{padding:1.2rem 1rem}
-}
+  .hero{
+    background: linear-gradient(160deg, var(--plum) 0%, var(--plum-2) 100%);
+    color:#F2FEFF;
+    padding: 3.6rem 1.5rem 3.2rem;
+    text-align:center;
+    position:relative;
+  }
+  .hero::after{
+    content:"";
+    position:absolute;
+    right:0;left:0;bottom:0;
+    height:1px;
+    background:linear-gradient(90deg, transparent, var(--gold), transparent);
+  }
+  .hero h1{
+    font-size:clamp(1.5rem, 4vw, 2.1rem);
+    font-weight:700;
+    margin:0 0 .6rem;
+    color:#F2FEFF;
+  }
+  .hero p.sub{
+    margin:0;
+    font-size:.98rem;
+    color:#C5F4F8;
+    font-weight:400;
+  }
+  .hero .client{
+    margin-top:1.4rem;
+    display:inline-flex;
+    gap:.5rem;
+    align-items:center;
+    font-size:.92rem;
+    color:#F2FEFF;
+    padding:.5rem 1.1rem;
+    border:1px solid rgba(18,198,178,0.45);
+    border-radius:999px;
+    background:rgba(255,255,255,0.03);
+  }
+  .client b{ color:#F2FEFF; font-weight:600; }
 
+  .site-name{
+    font-size:.85rem;
+    letter-spacing:.03em;
+    color:var(--gold);
+    margin-bottom:.9rem;
+    font-weight:500;
+  }
 
-.bank-card{margin-top:1.4rem;margin-bottom:1.8rem;padding:1.4rem 1.5rem;border-radius:20px;background:linear-gradient(135deg,rgba(255,255,255,.105),rgba(255,255,255,.035));border:1px solid rgba(215,138,169,.3);box-shadow:0 16px 44px rgba(0,0,0,.24),inset 0 1px rgba(255,255,255,.12);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px)}
-.bank-card h3{margin:0 0 .25rem;color:#fff;font-size:1.05rem}.bank-sub{color:var(--ink-soft);font-size:.82rem;margin-bottom:1rem}
-.bank-row{display:flex;align-items:center;justify-content:space-between;gap:.7rem;padding:.85rem 0;border-top:1px solid rgba(255,255,255,.1)}
-.bank-info{min-width:0}.bank-label{display:block;color:#bcb5c7;font-size:.78rem}.bank-value{display:block;color:#fff;font-weight:700;direction:ltr;text-align:right;overflow-wrap:anywhere;font-size:.92rem;letter-spacing:.02em}
-.copy-btn{flex:0 0 auto;border:1px solid rgba(215,138,169,.35);border-radius:11px;padding:.55rem .8rem;color:#ffe2ef;background:rgba(215,138,169,.13);font:600 .78rem 'Vazirmatn',sans-serif;cursor:pointer;transition:.2s}
-.copy-btn:hover{background:rgba(215,138,169,.25);transform:translateY(-1px)}.copy-btn.copied{color:#d9f7df;border-color:rgba(120,220,150,.4);background:rgba(70,170,100,.15)}
+  .hero-actions{
+    margin-top:1.4rem;
+    display:flex;
+    justify-content:center;
+    gap:.7rem;
+    flex-wrap:wrap;
+  }
+  .call-btn{
+    display:inline-flex;
+    align-items:center;
+    gap:.5rem;
+    text-decoration:none;
+    background: linear-gradient(135deg, var(--rose-deep), var(--rose));
+    color:#fff;
+    padding:.7rem 1.4rem;
+    border-radius:999px;
+    font-size:.92rem;
+    font-weight:600;
+    box-shadow:0 8px 20px -8px rgba(0,119,168,0.6);
+  }
+  .call-btn svg{ width:16px; height:16px; }
 
+  .fab-call{
+    position:fixed;
+    left:18px;
+    bottom:calc(18px + env(safe-area-inset-bottom,0px));
+    z-index:40;
+    width:54px; height:54px;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background: linear-gradient(135deg, var(--rose-deep), var(--rose));
+    color:#fff;
+    text-decoration:none;
+    box-shadow:0 10px 26px -8px rgba(0,119,168,0.7);
+  }
+  .fab-call svg{ width:22px; height:22px; }
+
+  .wrap{
+    max-width:760px;
+    margin:0 auto;
+    padding: 2.8rem 1.4rem 3.5rem;
+  }
+
+  .intro{
+    font-size:1rem;
+    color:var(--ink-soft);
+    text-align:center;
+    max-width:560px;
+    margin:0 auto 2.4rem;
+  }
+
+  .accordion{
+    display:flex;
+    flex-direction:column;
+    gap:14px;
+  }
+
+  .item{
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:16px;
+    overflow:hidden;
+    transition: box-shadow .25s ease, border-color .25s ease;
+  }
+  .item.open{
+    border-color: var(--rose);
+    box-shadow: 0 10px 30px -14px rgba(0,119,168,0.35);
+  }
+
+  .item button.head{
+    all:unset;
+    display:flex;
+    width:100%;
+    align-items:center;
+    gap:1rem;
+    padding:1.2rem 1.3rem;
+    cursor:pointer;
+    text-align:right;
+  }
+  .num{
+    flex:0 0 auto;
+    width:38px; height:38px;
+    border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    font-weight:600;
+    font-size:.95rem;
+    color:var(--rose-deep);
+    background: var(--cream-2);
+    border:1px solid var(--line);
+  }
+  .item.open .num{
+    background: var(--rose);
+    color:#fff;
+    border-color:var(--rose);
+  }
+  .head-text{ flex:1 1 auto; min-width:0; }
+  .head-text h3{
+    margin:0 0 .15rem;
+    font-size:1.02rem;
+    font-weight:600;
+    color:var(--ink);
+  }
+  .head-price{
+    font-size:.88rem;
+    color:var(--gold);
+    font-weight:500;
+    white-space:nowrap;
+  }
+  .chevron{
+    flex:0 0 auto;
+    width:20px; height:20px;
+    color:var(--rose-deep);
+    transition: transform .3s ease;
+  }
+  .item.open .chevron{ transform: rotate(180deg); }
+
+  .body-panel{
+    max-height:0;
+    overflow:hidden;
+    transition: max-height .35s ease;
+  }
+  .body-inner{
+    padding: 0 1.3rem 1.3rem calc(1.3rem + 38px + 1rem);
+    font-size:.94rem;
+    color:var(--ink-soft);
+  }
+  .body-inner b.amount{ color:var(--rose-deep); font-weight:600; }
+
+  .total-bar{
+    margin-top:1.6rem;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:.5rem;
+    padding:1.3rem 1.5rem;
+    border-radius:16px;
+    background: linear-gradient(135deg, var(--rose-deep), var(--rose));
+    color:#fff;
+  }
+  .total-bar .label{ font-size:.95rem; opacity:.92; }
+  .total-bar .value{ font-size:1.35rem; font-weight:700; }
+
+  .note{
+    margin-top:1.6rem;
+    padding:1.1rem 1.3rem;
+    border-radius:14px;
+    background: var(--cream-2);
+    border:1px dashed var(--line);
+    font-size:.87rem;
+    color:var(--ink-soft);
+    line-height:2;
+  }
+  .note b{ color:var(--ink); font-weight:600; }
+
+  footer{
+    text-align:center;
+    font-size:.8rem;
+    color:var(--ink-soft);
+    padding: 0 1rem 2rem;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .chevron, .body-panel, .item{ transition:none !important; }
+  }
+
+  @media (max-width:480px){
+    .body-inner{ padding: 0 1rem 1.1rem calc(1rem + 30px + .7rem); }
+    .num{ width:30px; height:30px; font-size:.85rem; }
+  }
+
+  /* Aqua Splash + Glassmorphism */
+  body{background:linear-gradient(160deg,#d9fbff 0%,#b5ecf6 45%,#c9fbef 100%) fixed;min-height:100vh;}
+  .bg-deco{background:
+    radial-gradient(circle at 90% 38%,rgba(0,150,255,.55) 0 90px,transparent 240px),
+    radial-gradient(circle at 5% 58%,rgba(0,230,200,.65) 0 100px,transparent 260px),
+    radial-gradient(circle at 70% 88%,rgba(0,200,235,.55) 0 80px,transparent 230px);}
+  .hero{background:radial-gradient(circle at 12% 20%,rgba(72,240,230,.55),transparent 40%),radial-gradient(circle at 88% 85%,rgba(0,190,255,.55),transparent 45%),linear-gradient(150deg,#023E58,#0077A8);}
+  .hero::before{content:"";position:absolute;inset:18px;max-width:760px;margin:auto;border-radius:28px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.28);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);}
+  .hero>*{position:relative;}
+  .item,.note,.hero .client{backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);}
+  .item,.note{background:rgba(255,255,255,.42);border:1px solid rgba(255,255,255,.8);box-shadow:0 10px 32px -14px rgba(2,62,88,.3),inset 0 1px 0 rgba(255,255,255,.8);}
+  .item.open{background:rgba(255,255,255,.6);}
+  .total-bar{background:linear-gradient(135deg,rgba(0,100,150,.94),rgba(0,128,140,.9));border:1px solid rgba(255,255,255,.5);}
 </style>
 </head>
 <body>
 <div class="bg-deco"></div>
+
+<section class="hero">
+  <h1>پیشنهاد طراحی سایت باربری</h1>
+  <p class="sub">سایت ساده، سریع و امن با وردپرس و المنتور، همراه با آموزش</p>
+  <div class="client">کارفرما: <b>آقای دهقان</b></div>
+  <div class="hero-actions">
+  </div>
+</section>
 
 <a class="fab-call" href="tel:09911496128" aria-label="تماس بگیرید">
   <svg viewBox="0 0 24 24" fill="none"><path d="M6.6 10.8c1.4 2.8 3.8 5.2 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.5 2.3.8 3.6.9.6 0 1 .5 1 1v3.4c0 .6-.5 1-1 1C10.6 21.3 2.7 13.4 2.7 4.1c0-.6.5-1 1-1H7c.6 0 1 .4 1 1 .1 1.3.4 2.5.9 3.6.2.3.1.7-.2 1L6.6 10.8z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
 </a>
 
 <div class="wrap">
+  <p class="intro"> برای دیدن جزئیات هر مرحله روی آن کلیک کنید.</p>
 
-  <h2 class="page-title">وضعیت پرداخت کارفرما</h2>
-
-  <div class="overall-card">
-    <div class="pc-head">
-      <h3>جمع کل پرداختی</h3>
-      <span class="pc-percent">٪۶۵</span>
-    </div>
-    <div class="progress-track">
-      <div class="progress-fill" style="width:64.9%;"></div>
-    </div>
-    <div class="pc-figures">
-      <span class="paid">پرداخت‌شده: <b>۱۲,۰۰۰,۰۰۰ تومان</b></span>
-      <span class="remain">باقی‌مانده: <b>۶,۵۰۰,۰۰۰ تومان</b></span>
-    </div>
-    <div class="pc-total">از مجموع <b>۱۸,۵۰۰,۰۰۰ تومان</b> کل پروژه</div>
-  </div>
-
-  <section class="bank-card" aria-label="اطلاعات پرداخت">
-    <h3>اطلاعات واریز</h3>
-    <div class="bank-sub">به نام امیر محمد سالارپور · بلو بانک</div>
-    <div class="bank-row">
-      <div class="bank-info"><span class="bank-label">شماره کارت</span><span class="bank-value">6219861480492759</span></div>
-      <button class="copy-btn" type="button" data-copy="6219861480492759">کپی شماره کارت</button>
-    </div>
-    <div class="bank-row">
-      <div class="bank-info"><span class="bank-label">شماره شبا</span><span class="bank-value">IR050560611828007751150602</span></div>
-      <button class="copy-btn" type="button" data-copy="IR050560611828007751150602">کپی شبا</button>
-    </div>
-  </section>
-
-  <div class="phases">
-
-    <div class="phase-card">
-      <div class="phase-head">
+  <div class="accordion" id="accordion">
+    <div class="item open" data-item>
+      <button class="head" data-toggle>
         <span class="num">۱</span>
-        <div class="phase-title">
-          <h3>طراحی و شخصی‌سازی سایت</h3>
-          <span class="phase-amount">از ۱۲,۰۰۰,۰۰۰ تومان</span>
-        </div>
-        <span class="phase-percent">تکمیل شد</span>
-      </div>
-      <div class="progress-track small">
-        <div class="progress-fill" style="width:100%;"></div>
-      </div>
-      <div class="pc-figures">
-        <span class="paid">پرداخت‌شده: <b>۱۲,۰۰۰,۰۰۰</b></span>
-        <span class="remain">باقی‌مانده: <b>۰</b></span>
-      </div>
+        <span class="head-text"><h3>طراحی سایت باربری</h3></span>
+        <svg class="chevron" viewBox="0 0 20 20" fill="none"><path d="M5 8l5 5 5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div class="body-panel" data-panel><div class="body-inner">طراحی ساده و مرتب با المنتور: صفحه اصلی، خدمات، درباره ما، تماس با ما و نسخه موبایل.</div></div>
     </div>
-
-    <div class="phase-card">
-      <div class="phase-head">
+    <div class="item" data-item>
+      <button class="head" data-toggle>
         <span class="num">۲</span>
-        <div class="phase-title">
-          <h3>پیاده‌سازی امکانات و راه‌اندازی فروشگاه</h3>
-          <span class="phase-amount">از ۴,۰۰۰,۰۰۰ تومان</span>
-        </div>
-        <span class="phase-percent zero">٪۰</span>
-      </div>
-      <div class="progress-track small">
-        <div class="progress-fill zero" style="width:0%;"></div>
-      </div>
-      <div class="pc-figures">
-        <span class="paid">پرداخت‌شده: <b>۰ تومان</b></span>
-        <span class="remain">باقی‌مانده: <b>۴,۰۰۰,۰۰۰</b></span>
-      </div>
+        <span class="head-text"><h3>امکانات سایت</h3></span>
+        <svg class="chevron" viewBox="0 0 20 20" fill="none"><path d="M5 8l5 5 5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div class="body-panel" data-panel><div class="body-inner">فرم درخواست خدمات باربری، دکمه تماس سریع، معرفی خدمات و خودروها و امکان ویرایش متن و عکس.</div></div>
     </div>
-
-    <div class="phase-card">
-      <div class="phase-head">
+    <div class="item" data-item>
+      <button class="head" data-toggle>
         <span class="num">۳</span>
-        <div class="phase-title">
-          <h3>بهینه‌سازی و آماده‌سازی نهایی</h3>
-          <span class="phase-amount">از ۲,۵۰۰,۰۰۰ تومان</span>
-        </div>
-        <span class="phase-percent zero">٪۰</span>
-      </div>
-      <div class="progress-track small">
-        <div class="progress-fill zero" style="width:0%;"></div>
-      </div>
-      <div class="pc-figures">
-        <span class="paid">پرداخت‌شده: <b>۰ تومان</b></span>
-        <span class="remain">باقی‌مانده: <b>۲,۵۰۰,۰۰۰</b></span>
-      </div>
+        <span class="head-text"><h3>امنیت و سرعت</h3></span>
+        <svg class="chevron" viewBox="0 0 20 20" fill="none"><path d="M5 8l5 5 5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div class="body-panel" data-panel><div class="body-inner">نصب گواهی SSL، محافظت از ورود به پیشخوان، تنظیم پشتیبان‌گیری، کش، بهینه‌سازی تصاویر و سئوی اولیه.</div></div>
     </div>
-
+    <div class="item" data-item>
+      <button class="head" data-toggle>
+        <span class="num">۴</span>
+        <span class="head-text"><h3>آموزش هنگام کار</h3></span>
+        <svg class="chevron" viewBox="0 0 20 20" fill="none"><path d="M5 8l5 5 5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div class="body-panel" data-panel><div class="body-inner">همزمان با طراحی سایت آموزش می‌بینید: کار با پیشخوان وردپرس، ویرایش صفحات با المنتور، تغییر متن، عکس و شماره تماس، دیدن درخواست‌ها و گرفتن پشتیبان.</div></div>
+    </div>
   </div>
 
+  <div class="total-bar">
+    <span class="label">هزینه طراحی سایت و آموزش هنگام کار</span>
+    <span class="value">۱۵,۰۰۰,۰۰۰ تومان</span>
+  </div>
 
-
-
+  <div class="note">
+    <b>توضیح:</b> هزینه دامنه، هاست و قالب یا افزونه‌های پولی بر عهده کارفرماست و جداگانه تهیه می‌شود.
+  </div>
 </div>
 
-<footer>لودو استودیو — پیشنهاد قیمت برای آقای صفاری</footer>
-
 <script>
-
-document.querySelectorAll('[data-copy]').forEach(function(button){
-  button.addEventListener('click',async function(){
-    var value=button.getAttribute('data-copy');
-    try{
-      if(navigator.clipboard && window.isSecureContext){await navigator.clipboard.writeText(value);}
-      else{var input=document.createElement('textarea');input.value=value;input.style.position='fixed';input.style.opacity='0';document.body.appendChild(input);input.select();document.execCommand('copy');input.remove();}
-      var old=button.textContent;button.textContent='کپی شد ✓';button.classList.add('copied');
-      setTimeout(function(){button.textContent=old;button.classList.remove('copied')},1600);
-    }catch(e){button.textContent='کپی نشد';setTimeout(function(){button.textContent='کپی'},1600)}
-  });
-});
-
 document.querySelectorAll('[data-item]').forEach(function(item){
   var toggle = item.querySelector('[data-toggle]');
   var panel = item.querySelector('[data-panel]');
@@ -291,6 +365,7 @@ window.addEventListener('resize', function(){
     p.style.maxHeight = p.scrollHeight + 'px';
   });
 });
+document.fonts.ready.then(function(){window.dispatchEvent(new Event('resize'));});
 </script>
 </body>
 </html>
